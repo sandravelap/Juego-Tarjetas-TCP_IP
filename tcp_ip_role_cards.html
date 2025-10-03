@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjetas de Roles TCP/IP</title>
+    <style>
+        @media print {
+            .no-print {
+                display: none;
+            }
+            .card {
+                page-break-inside: avoid;
+            }
+            body {
+                margin: 0;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .controls h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .controls p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            height: 280px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+
+        .card-application {
+            border-color: #7e57c2;
+        }
+
+        .card-application::before {
+            background: linear-gradient(90deg, #7e57c2, #ab47bc);
+        }
+
+        .card-transport {
+            border-color: #2196f3;
+        }
+
+        .card-transport::before {
+            background: linear-gradient(90deg, #2196f3, #03a9f4);
+        }
+
+        .card-internet {
+            border-color: #ff9800;
+        }
+
+        .card-internet::before {
+            background: linear-gradient(90deg, #ff9800, #ffc107);
+        }
+
+        .card-network {
+            border-color: #4caf50;
+        }
+
+        .card-network::before {
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 36px;
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card-title h2 {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+        .card-title .layer-name {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: normal;
+        }
+
+        .card-application .card-title h2 {
+            color: #7e57c2;
+        }
+
+        .card-transport .card-title h2 {
+            color: #2196f3;
+        }
+
+        .card-internet .card-title h2 {
+            color: #ff9800;
+        }
+
+        .card-network .card-title h2 {
+            color: #4caf50;
+        }
+
+        .card-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .card-tasks {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .card-application .card-tasks {
+            border-color: #7e57c2;
+        }
+
+        .card-transport .card-tasks {
+            border-color: #2196f3;
+        }
+
+        .card-internet .card-tasks {
+            border-color: #ff9800;
+        }
+
+        .card-network .card-tasks {
+            border-color: #4caf50;
+        }
+
+        .card-tasks h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .card-tasks ul {
+            font-size: 12px;
+            line-height: 1.5;
+            padding-left: 18px;
+            color: #666;
+        }
+
+        .card-tasks li {
+            margin-bottom: 3px;
+        }
+
+        .card-footer {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 11px;
+            color: #999;
+            font-style: italic;
+        }
+
+        @media print {
+            @page {
+                size: auto;
+                margin: 10mm;
+            }
+
+            .card-container {
+                gap: 15px;
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls no-print">
+        <h1>🎴 Tarjetas de Roles TCP/IP</h1>
+        <p>Estas tarjetas están listas para imprimir. Se imprimirán 2 tarjetas por página en formato A4. Puedes imprimir múltiples copias de cada página según el número de grupos que tengas.</p>
+        <div class="button-group">
+            <button onclick="window.print()">🖨️ Imprimir Tarjetas</button>
+            <button onclick="generateMoreSets()">➕ Generar Más Juegos (para más grupos)</button>
+        </div>
+        <p style="margin-top: 15px; font-size: 14px;">
+            <strong>💡 Consejo:</strong> Imprime en papel de colores o cartulina para mayor durabilidad. 
+            Recorta por los bordes y reparte aleatoriamente en clase.
+        </p>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+        <!-- Página 1: Aplicación y Transporte -->
+        <div class="card card-application">
+            <div class="card-header">
+                <div class="card-icon">🔷</div>
+                <div class="card-title">
+                    <h2>CAPA 4</h2>
+                    <div class="layer-name">APLICACIÓN</div>
+                </div>
+            </div>
+            <div class="card-description">
+                Eres el punto de contacto con el usuario. Generas las peticiones según el protocolo de aplicación que se necesite.
+            </div>
+            <div class="card-tasks">
+                <h3>📋 Tus responsabilidades:</h3>
+                <ul>
+                    <li>Elegir el protocolo de aplicación</li>
+                    <li>Especificar el recurso solicitado</li>
+                </ul>
+            </div>
+            <div class="card-footer">Modelo TCP/IP • Sistemas Microinformáticos y Redes</div>
+        </div>
+
+        <div class="card card-transport">
+            <div class="card-header">
+                <div class="card-icon">🔷</div>
+                <div class="card-title">
+                    <h2>CAPA 3</h2>
+                    <div class="layer-name">TRANSPORTE</div>
+                </div>
+            </div>
+            <div class="card-description">
+                Gestionas el control de flujo y la comunicación entre procesos. Trabajas con puertos y protocolos de transporte.
+            </div>
+            <div class="card-tasks">
+                <h3>📋 Tus responsabilidades:</h3>
+                <ul>
+                    <li>Elegir protocolo de transporte</li>
+                    <li>Asignar puerto de origen</li>
+                    <li>Definir puerto de destino</li>
+                </ul>
+            </div>
+            <div class="card-footer">Modelo TCP/IP • Sistemas Microinformáticos y Redes</div>
+        </div>
+
+        <!-- Página 2: Internet y Red -->
+        <div class="card card-internet">
+            <div class="card-header">
+                <div class="card-icon">🔷</div>
+                <div class="card-title">
+                    <h2>CAPA 2</h2>
+                    <div class="layer-name">INTERNET (IP)</div>
+                </div>
+            </div>
+            <div class="card-description">
+                Te encargas del direccionamiento lógico. Defines las direcciones IP de origen y destino para enrutar el paquete.
+            </div>
+            <div class="card-tasks">
+                <h3>📋 Tus responsabilidades:</h3>
+                <ul>
+                    <li>Definir dirección IP de origen</li>
+                    <li>Definir dirección IP de destino</li>
+                    <li>Indicar el protocolo encapsulado</li>
+                </ul>
+            </div>
+            <div class="card-footer">Modelo TCP/IP • Sistemas Microinformáticos y Redes</div>
+        </div>
+
+        <div class="card card-network">
+            <div class="card-header">
+                <div class="card-icon">🔷</div>
+                <div class="card-title">
+                    <h2>CAPA 1</h2>
+                    <div class="layer-name">ACCESO A LA RED</div>
+                </div>
+            </div>
+            <div class="card-description">
+                Gestionas el direccionamiento físico y la transmisión real por el medio físico seleccionado.
+            </div>
+            <div class="card-tasks">
+                <h3>📋 Tus responsabilidades:</h3>
+                <ul>
+                    <li>Definir dirección MAC de origen</li>
+                    <li>Definir dirección MAC de destino</li>
+                    <li>Medio físico y protocolo</li>
+                </ul>
+            </div>
+            <div class="card-footer">Modelo TCP/IP • Sistemas Microinformáticos y Redes</div>
+        </div>
+    </div>
+
+    <script>
+        function generateMoreSets() {
+            const container = document.getElementById('cardContainer');
+            const originalCards = container.innerHTML;
+            
+            const sets = parseInt(prompt('¿Cuántos juegos adicionales quieres generar?\n(Cada juego tiene 4 tarjetas: una por capa)', '1'));
+            
+            if (sets && sets > 0) {
+                for (let i = 0; i < sets; i++) {
+                    container.innerHTML += originalCards;
+                }
+                alert(`✅ Se han generado ${sets} juego(s) adicional(es). Total: ${(sets + 1) * 4} tarjetas.`);
+            }
+        }
+    </script>
+</body>
+</html>

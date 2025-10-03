@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Datos de Red - Actividad TCP/IP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .config-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .card.server {
+            border: 3px solid #4caf50;
+            background: linear-gradient(to bottom, #ffffff, #e8f5e9);
+        }
+
+        .card.client {
+            border: 3px solid #2196f3;
+            background: linear-gradient(to bottom, #ffffff, #e3f2fd);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card.server h3 {
+            color: #2e7d32;
+        }
+
+        .card.client h3 {
+            color: #1565c0;
+        }
+
+        .data-item {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: large;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-label {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .data-value {
+            color: #333;
+        }
+
+        .app-scenario {
+            background: linear-gradient(135deg, #ff9800, #ffc107);
+            color: black;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .app-scenario h2 {
+            margin-bottom: 15px;
+        }
+
+        .scenario-details {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .scenario-details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .copy-all-btn {
+            background: #4caf50;
+            margin-top: 20px;
+        }
+
+        .copy-all-btn:hover {
+            background: #45a049;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            button {
+                display: none;
+            }
+            .config-panel {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Generador de Datos de Red - Actividad TCP/IP</h1>
+        
+        <div class="config-panel">
+            <div class="instructions">
+                <h3>📋 Instrucciones:</h3>
+                <ul>
+                    <li>Configura la subred y el escenario de aplicación que quieres usar</li>
+                    <li>Haz clic en "Generar Configuración" para crear las IPs y MACs aleatorias</li>
+                    <li>Imprime o proyecta esta información para que tus alumnos la usen en la actividad</li>
+                    <li>Cada grupo usará los datos de un PC cliente diferente</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="subnet">Subred (primeros 3 octetos):</label>
+                <input type="text" id="subnet" value="192.168.1" placeholder="Ej: 192.168.1">
+            </div>
+
+            <div class="form-group">
+                <label for="appScenario">Escenario de Aplicación:</label>
+                <select id="appScenario">
+                    <option value="web">Navegación Web</option>
+                    <option value="dns">Consulta DNS</option>
+                    <option value="ftp">Transferencia FTP</option>
+                    <option value="email">Envío de Email</option>
+                    <option value="chat">Mensajería/Chat</option>
+                </select>
+            </div>
+
+            <button onclick="generateConfiguration()">🎲 Generar Configuración Aleatoria</button>
+        </div>
+
+        <div id="output" class="hidden">
+            <div class="app-scenario" id="scenarioInfo"></div>
+
+            <div class="results" id="results"></div>
+
+            <button class="copy-all-btn" onclick="copyAllData()">📋 Copiar Toda la Configuración</button>
+            <button onclick="window.print()" style="margin-top: 10px; background: #9c27b0;">🖨️ Imprimir Configuración</button>
+        </div>
+    </div>
+
+    <script>
+        const scenarios = {
+            web: {
+                name: 'Navegación Web',
+                description: 'Los clientes solicitan páginas web al servidor',
+                resource: 'http://www.ejemplo.com/index.html',
+                example: 'Solicitud de la página http://www.ejemplo.com/index.html'
+            },
+            dns: {
+                name: 'Consulta DNS',
+                description: 'Los clientes realizan consultas de nombres de dominio',
+                resource: 'www.ejemplo.com',
+                example: 'Resolución del nombre www.ejemplo.com a dirección IP'
+            },
+            ftp: {
+                name: 'Transferencia FTP',
+                description: 'Los clientes transfieren archivos al/desde el servidor',
+                resource: 'ftp://servidor.ejemplo.com/documento.pdf',
+                example: 'Descarga del archivo desde ftp://servidor.ejemplo.com/documento.pdf'
+            },
+            email: {
+                name: 'Envío de Email',
+                description: 'Los clientes envían correos electrónicos',
+                resource: 'correo a usuario@ejemplo.com',
+                example: 'Envío de email a usuario@ejemplo.com'
+            },
+            chat: {
+                name: 'Mensajería/Chat',
+                description: 'Los clientes intercambian mensajes instantáneos',
+                resource: 'mensaje de texto',
+                example: 'Envío de mensaje: "Hola, ¿cómo estás?"'
+            }
+        };
+
+        let currentConfig = null;
+
+        function generateRandomMAC() {
+            const hexDigits = '0123456789ABCDEF';
+            let mac = '';
+            for (let i = 0; i < 6; i++) {
+                if (i > 0) mac += ':';
+                mac += hexDigits[Math.floor(Math.random() * 16)];
+                mac += hexDigits[Math.floor(Math.random() * 16)];
+            }
+            return mac;
+        }
+
+        function generateRandomIP(subnet, usedIPs) {
+            let lastOctet;
+            let ip;
+            do {
+                lastOctet = Math.floor(Math.random() * 244) + 10; // 10-253
+                ip = `${subnet}.${lastOctet}`;
+            } while (usedIPs.has(ip));
+            usedIPs.add(ip);
+            return ip;
+        }
+
+        function getRandomMedium() {
+            return Math.random() < 0.5 ? 'Ethernet (Cable)' : 'WiFi (Inalámbrico)';
+        }
+
+        function generateConfiguration() {
+            const subnet = document.getElementById('subnet').value.trim();
+            const scenarioKey = document.getElementById('appScenario').value;
+            const scenario = scenarios[scenarioKey];
+
+            if (!subnet.match(/^\d{1,3}\.\d{1,3}\.\d{1,3}$/)) {
+                alert('Por favor, introduce una subred válida (ej: 192.168.1)');
+                return;
+            }
+
+            const usedIPs = new Set();
+            
+            // Generar servidor (profesor)
+            const server = {
+                name: 'SERVIDOR (Profesor)',
+                ip: generateRandomIP(subnet, usedIPs),
+                mac: generateRandomMAC(),
+                medium: getRandomMedium(),
+                type: 'server'
+            };
+
+            // Generar 4 clientes
+            const clients = [];
+            for (let i = 1; i <= 4; i++) {
+                clients.push({
+                    name: `GRUPO-${i}`,
+                    ip: generateRandomIP(subnet, usedIPs),
+                    mac: generateRandomMAC(),
+                    medium: getRandomMedium(),
+                    type: 'client'
+                });
+            }
+
+            currentConfig = {
+                subnet,
+                server,
+                clients,
+                scenario
+            };
+
+            displayConfiguration();
+        }
+
+        function displayConfiguration() {
+            const { subnet, server, clients, scenario } = currentConfig;
+
+            // Mostrar escenario
+            document.getElementById('scenarioInfo').innerHTML = `
+                <h2>🎯 Escenario de Aplicación: ${scenario.name}</h2>
+                <div class="scenario-details">
+                    <p><strong>Medio Físico:</strong> ${server.medium}</p>
+                    <p><strong>Descripción:</strong> ${scenario.description}</p>
+                    <p><strong>Recurso a solicitar:</strong> ${scenario.resource}</p>
+                    <p><strong>Ejemplo:</strong> ${scenario.example}</p>
+                </div>
+            `;
+
+            // Mostrar configuraciones
+            let resultsHTML = '';
+
+            // Servidor
+            resultsHTML += `
+                <div class="card server">
+                    <h3>🖥️ ${server.name}</h3>
+                    <div class="data-item">
+                        <span class="data-label">Dirección IP:</span>
+                        <span class="data-value">${server.ip}</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Dirección MAC:</span>
+                        <span class="data-value">${server.mac}</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Subred:</span>
+                        <span class="data-value">${subnet}.0/24</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Rol:</span>
+                        <span class="data-value">Servidor de ${scenario.name}</span>
+                    </div>
+                </div>
+            `;
+
+            // Clientes
+            clients.forEach((client, index) => {
+                resultsHTML += `
+                    <div class="card client">
+                        <h3>💻 ${client.name}</h3>
+                        <div class="data-item">
+                            <span class="data-label">Dirección IP:</span>
+                            <span class="data-value">${client.ip}</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Dirección MAC:</span>
+                            <span class="data-value">${client.mac}</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Subred:</span>
+                            <span class="data-value">${subnet}.0/24</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Destino:</span>
+                            <span class="data-value">${server.ip} (Servidor)</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('results').innerHTML = resultsHTML;
+            document.getElementById('output').classList.remove('hidden');
+        }
+
+        function copyAllData() {
+            if (!currentConfig) return;
+
+            const { subnet, server, clients, scenario } = currentConfig;
+
+            let text = '========================================\n';
+            text += 'CONFIGURACIÓN DE RED - ACTIVIDAD TCP/IP\n';
+            text += '========================================\n\n';
+
+            text += `📡 ESCENARIO: ${scenario.name}\n`;
+            text += `Medio Físico: ${server.medium}\n`;
+            text += `Recurso: ${scenario.resource}\n`;
+            text += `Descripción: ${scenario.description}\n`;
+            text += `Ejemplo: ${scenario.example}\n\n`;
+
+            text += '========================================\n';
+            text += `🖥️ ${server.name}\n`;
+            text += '========================================\n';
+            text += `IP: ${server.ip}\n`;
+            text += `MAC: ${server.mac}\n`;
+            text += `Subred: ${subnet}.0/24\n`;
+            text += `Rol: Servidor de ${scenario.name}\n\n`;
+
+            clients.forEach((client, index) => {
+                text += '========================================\n';
+                text += `💻 ${client.name}\n`;
+                text += '========================================\n';
+                text += `IP: ${client.ip}\n`;
+                text += `MAC: ${client.mac}\n`;
+                text += `Subred: ${subnet}.0/24\n`;
+                text += `Destino: ${server.ip} (Servidor)\n\n`;
+            });
+
+            text += '========================================\n';
+            text += 'NOTA: Todos los equipos están en la misma subred.\n';
+            text += 'No es necesario usar gateway para esta comunicación.\n';
+            text += '========================================\n';
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Configuración completa copiada al portapapeles');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de Ensamblaje TCP/IP</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .no-print {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .no-print h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .no-print button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .no-print button:hover {
+            transform: translateY(-2px);
+        }
+
+        .worksheet {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            page-break-after: always;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+        }
+
+        .info-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-field label {
+            font-weight: bold;
+            color: #555;
+            min-width: 120px;
+        }
+
+        .info-field .line {
+            flex: 1;
+            border-bottom: 2px solid #333;
+            height: 25px;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .layer-section {
+            margin-bottom: 20px;
+            border: 3px solid;
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .layer-section h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .layer-application {
+            border-color: #7e57c2;
+            background: linear-gradient(to right, #f3e5f5, #ffffff);
+        }
+
+        .layer-application h2 {
+            color: #7e57c2;
+        }
+
+        .layer-transport {
+            border-color: #2196f3;
+            background: linear-gradient(to right, #e3f2fd, #ffffff);
+        }
+
+        .layer-transport h2 {
+            color: #2196f3;
+        }
+
+        .layer-internet {
+            border-color: #ff9800;
+            background: linear-gradient(to right, #fff3e0, #ffffff);
+        }
+
+        .layer-internet h2 {
+            color: #ff9800;
+        }
+
+        .layer-network {
+            border-color: #4caf50;
+            background: linear-gradient(to right, #e8f5e9, #ffffff);
+        }
+
+        .layer-network h2 {
+            color: #4caf50;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .field .input-line {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #333;
+            padding: 8px 0;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .arrow-down {
+            text-align: center;
+            color: #666;
+            font-size: 20px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .student-signature {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #999;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .student-signature .signature-line {
+            display: inline-block;
+            width: 200px;
+            border-bottom: 1px solid #999;
+            margin-left: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            .worksheet {
+                box-shadow: none;
+                padding: 15mm;
+            }
+
+            .layer-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <h1>📄 Plantilla de Ensamblaje TCP/IP</h1>
+        <p>Esta plantilla está lista para imprimir. Cada grupo necesitará una hoja.</p>
+        <button onclick="window.print()">🖨️ Imprimir Plantilla</button>
+        <button onclick="generateMultiple()">📋 Generar Múltiples Copias</button>
+    </div>
+
+    <div id="worksheets">
+        <div class="worksheet">
+            <div class="header">
+                <h1>🌐 HOJA DE ENSAMBLAJE DE PAQUETE TCP/IP</h1>
+                <p>Actividad Práctica - Modelo de Capas TCP/IP</p>
+            </div>
+
+            <div class="info-section">
+                <div class="info-field">
+                    <label>GRUPO:</label>
+                    <div class="line"></div>
+                </div>
+                <div class="info-field">
+                    <label>FECHA:</label>
+                    <div class="line"></div>
+                </div>
+                <div class="info-field" style="grid-column: 1 / -1;">
+                    <label>ESCENARIO:</label>
+                    <div class="line"></div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>📋 INSTRUCCIONES:</h3>
+                <ol>
+                    <li>El alumno de la CAPA 4 (Aplicación) completa su sección primero</li>
+                    <li>Pasa la hoja al alumno de la CAPA 3 (Transporte), quien completa su sección</li>
+                    <li>Continúa con CAPA 2 (Internet) y finalmente CAPA 1 (Acceso a la Red)</li>
+                    <li>Cada alumno debe firmar en su sección después de completarla</li>
+                    <li>Al finalizar, entregar la hoja completa al profesor</li>
+                </ol>
+            </div>
+
+            <div class="layer-section layer-application">
+                <h2>🔷 CAPA 4 - APLICACIÓN</h2>
+                <div class="field">
+                    <label>Protocolo de aplicación:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Recurso solicitado:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="student-signature">
+                    Completado por: <span class="signature-line"></span>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇️ ENCAPSULA EN ⬇️</div>
+
+            <div class="layer-section layer-transport">
+                <h2>🔷 CAPA 3 - TRANSPORTE</h2>
+                <div class="field">
+                    <label>Protocolo de transporte:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Puerto de origen:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Puerto de destino:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="student-signature">
+                    Completado por: <span class="signature-line"></span>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇️ ENCAPSULA EN ⬇️</div>
+
+            <div class="layer-section layer-internet">
+                <h2>🔷 CAPA 2 - INTERNET (IP)</h2>
+                <div class="field">
+                    <label>Dirección IP de origen:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Dirección IP de destino:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Protocolo encapsulado:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="student-signature">
+                    Completado por: <span class="signature-line"></span>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇️ ENCAPSULA EN ⬇️</div>
+
+            <div class="layer-section layer-network">
+                <h2>🔷 CAPA 1 - ACCESO A LA RED</h2>
+                <div class="field">
+                    <label>Dirección MAC de origen:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Dirección MAC de destino:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="field">
+                    <label>Medio físico y protocolo:</label>
+                    <div class="input-line"></div>
+                </div>
+                <div class="student-signature">
+                    Completado por: <span class="signature-line"></span>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 15px; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 8px; text-align: center;">
+                <strong style="color: #2e7d32;">✅ PAQUETE COMPLETO - LISTO PARA TRANSMISIÓN</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateMultiple() {
+            const copies = parseInt(prompt('¿Cuántas hojas quieres generar?\n(Una por cada grupo)', '5'));
+            
+            if (copies && copies > 0 && copies <= 20) {
+                const container = document.getElementById('worksheets');
+                const originalWorksheet = document.querySelector('.worksheet').cloneNode(true);
+                
+                // Limpiar el contenedor
+                container.innerHTML = '';
+                
+                // Generar las copias
+                for (let i = 0; i < copies; i++) {
+                    const newWorksheet = originalWorksheet.cloneNode(true);
+                    container.appendChild(newWorksheet);
+                }
+                
+                alert(`✅ Se han generado ${copies} hoja(s). Haz clic en "Imprimir" cuando estés listo.`);
+            } else if (copies > 20) {
+                alert('⚠️ Máximo 20 hojas por impresión. Genera en varios lotes si necesitas más.');
+            }
+        }
+    </script>
+</body>
+</html>
